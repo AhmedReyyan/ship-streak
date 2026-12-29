@@ -1,0 +1,128 @@
+
+"use client";
+
+import { useCallback, useState } from "react";
+import Image from "next/image";
+import Link from "next/link";
+import { Menu, X } from "lucide-react";
+import AuthButton from "./auth-button";
+
+export default function SiteHeader() {
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [authMessage, setAuthMessage] = useState("");
+
+  const closeMenu = () => {
+    setMenuOpen(false);
+  };
+
+  const handleAuthMessage = useCallback((message: string) => {
+    setAuthMessage(message);
+  }, []);
+
+  const linkClass =
+    "text-sm font-semibold text-white transition hover:text-sun";
+
+  return (
+    <header className="sticky top-0 z-50 w-full min-w-0 bg-green text-white shadow-sm">
+      <nav className="mx-auto flex min-h-16 w-full min-w-0 max-w-7xl items-center justify-between gap-3 px-4 py-3 sm:px-5 md:px-8">
+        <Link
+          href="/"
+          onClick={closeMenu}
+          className="flex min-w-0 shrink items-center gap-2"
+        >
+          <Image
+            src="/icon.svg"
+            alt="Ship Streak logo"
+            width={36}
+            height={36}
+            priority
+            className="shrink-0 rounded-full"
+          />
+
+          <span className="truncate text-xl font-extrabold tracking-tight">
+            Ship Streak
+          </span>
+        </Link>
+
+        {/* Desktop navigation */}
+        <div className="hidden items-center gap-7 md:flex">
+          <Link href="/log" className={linkClass}>
+            Post a log
+          </Link>
+
+          <Link href="/about" className={linkClass}>
+            About
+          </Link>
+
+          <Link href="/leaderboard" className={linkClass}>
+            Leaderboard
+          </Link>
+
+          <AuthButton onMessageChange={handleAuthMessage} />
+        </div>
+
+        {/* Mobile menu button */}
+        <button
+          type="button"
+          onClick={() => setMenuOpen((open) => !open)}
+          className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg transition hover:bg-white/10 md:hidden"
+          aria-label={
+            menuOpen ? "Close navigation menu" : "Open navigation menu"
+          }
+          aria-expanded={menuOpen}
+          aria-controls="mobile-navigation"
+        >
+          {menuOpen ? <X size={25} /> : <Menu size={25} />}
+        </button>
+      </nav>
+
+      {/* Authentication message stays visible even when the mobile menu is closed */}
+      {authMessage && (
+        <div className="border-t border-white/15 px-5 py-3">
+          <p
+            role="status"
+            className="mx-auto w-full max-w-7xl text-sm text-white"
+          >
+            {authMessage}
+          </p>
+        </div>
+      )}
+
+      {/* Mobile navigation */}
+      {menuOpen && (
+        <div
+          id="mobile-navigation"
+          className="w-full min-w-0 border-t border-white/15 px-5 py-5 md:hidden"
+        >
+          <div className="flex min-w-0 flex-col items-start gap-5">
+            <Link
+              href="/log"
+              onClick={closeMenu}
+              className={linkClass}
+            >
+              Post a log
+            </Link>
+
+            <Link
+              href="/about"
+              onClick={closeMenu}
+              className={linkClass}
+            >
+              About
+            </Link>
+
+            <Link
+              href="/leaderboard"
+              onClick={closeMenu}
+              className={linkClass}
+            >
+              Leaderboard
+            </Link>
+
+            <AuthButton onMessageChange={handleAuthMessage} />
+          </div>
+        </div>
+      )}
+    </header>
+  );
+}

@@ -1,6 +1,7 @@
+
 @import "tailwindcss";
 
-/* Colours from build.aidevelopia.com */
+/* Original Ship Streak colours */
 :root {
   --sky: #cfe8f3;
   --green: #0f5132;
@@ -18,7 +19,77 @@
   --font-sans: var(--font-bricolage);
 }
 
+/* Base layout */
+* {
+  box-sizing: border-box;
+}
+
+html {
+  width: 100%;
+  min-height: 100%;
+  scroll-behavior: smooth;
+}
+
 body {
+  width: 100%;
+  min-height: 100vh;
+  margin: 0;
   background: var(--sky);
   color: var(--ink);
+}
+
+/* Prevent flex and grid children from forcing wider layouts */
+main,
+section,
+header,
+footer,
+aside,
+nav {
+  min-width: 0;
+}
+
+/* Media should stay within their containers */
+img,
+svg,
+video,
+canvas {
+  max-width: 100%;
+}
+
+/* Better interaction */
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Keyboard accessibility */
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--sun);
+  outline-offset: 4px;
+}
+
+/* Text selection */
+::selection {
+  background: var(--sun);
+  color: var(--ink);
+}
+
+/* Smooth transitions */
+a,
+button {
+  transition-property:
+    color,
+    background-color,
+    border-color,
+    box-shadow,
+    transform;
+  transition-duration: 200ms;
+}
+
+/* Small-screen text and layout safety */
+@media (max-width: 425px) {
+  body {
+    overflow-wrap: break-word;
+  }
 }
